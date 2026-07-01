@@ -1,0 +1,9 @@
+{
+  "name": "bingo-local-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local 3x5 bingo app with sounds and PDF card generator",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

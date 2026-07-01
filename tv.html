@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bingo TV View</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tv.css">
+  <script src="tv.js" defer></script>
+</head>
+<body>
+  <main class="tv-wrap">
+    <header class="tv-header">
+      <h1>Bingo Live</h1>
+      <div class="tv-header-actions">
+        <label for="sessionCodeInput">Session</label>
+        <input id="sessionCodeInput" type="text" placeholder="Enter code" maxlength="8">
+        <button id="connectSessionBtn" type="button">Connect</button>
+        <button id="enableAudioBtn" type="button">Enable TV Audio</button>
+        <button id="fullscreenBtn" type="button">Fullscreen Mode</button>
+        <span id="tvStatus">Waiting for caller...</span>
+      </div>
+    </header>
+
+    <section class="now-calling">
+      <p>Current Number</p>
+      <div id="tvCurrentNumber" class="tv-current-number">--</div>
+      <div class="counters">
+        <span id="tvCalledCount">Called: 0</span>
+        <span id="tvRemainingCount">Left: 90</span>
+      </div>
+    </section>
+
+    <section class="called-list-panel">
+      <h2>Called Numbers</h2>
+      <div id="tvCalledNumbers" class="called-list"></div>
+    </section>
+  </main>
+</body>
+</html>

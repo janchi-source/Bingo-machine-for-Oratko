@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Bingo Caller 3x5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">Admin Control</p>
+      <h1>3x5 Bingo Controller</h1>
+      <p class="subhead">Control calls from here and pair the player TV screen to this game session.</p>
+      <div class="status-row">
+        <span id="soundStatus" class="status-pill">Loading sounds: 0/90</span>
+        <span id="gameStatus" class="status-pill">Game ready</span>
+        <a id="openTvLink" class="status-pill status-link" href="tv.html" target="_blank" rel="noopener">Open Player View</a>
+      </div>
+
+      <div class="pairing-row">
+        <label for="pairCodeInput">Session Code</label>
+        <input id="pairCodeInput" type="text" readonly>
+        <button id="copyPlayerLinkBtn" class="btn btn-secondary" type="button">Copy Player Link</button>
+        <button id="newSessionBtn" class="btn btn-secondary" type="button">New Session</button>
+      </div>
+    </header>
+
+    <section class="panel game-panel">
+      <h2>Live Caller</h2>
+      <div class="controls">
+        <button id="newGameBtn" class="btn btn-secondary" type="button">New Game</button>
+        <button id="drawBtn" class="btn btn-primary" type="button">Draw Next Number</button>
+        <label for="autoRunSeconds">Auto every</label>
+        <select id="autoRunSeconds">
+          <option value="2">2s</option>
+          <option value="3" selected>3s</option>
+          <option value="5">5s</option>
+          <option value="8">8s</option>
+        </select>
+        <label for="manualIntervalSeconds">Manual seconds</label>
+        <input id="manualIntervalSeconds" type="number" min="1" max="120" step="1" placeholder="e.g. 7">
+        <button id="autoRunBtn" class="btn btn-accent" type="button">Auto Run</button>
+        <button id="pauseBtn" class="btn btn-secondary" type="button" disabled>Pause</button>
+      </div>
+
+      <div class="current-wrap">
+        <p>Current Number</p>
+        <div id="currentNumber" class="current-number">--</div>
+      </div>
+
+      <div class="meta-grid">
+        <div>
+          <p class="meta-label">Called Count</p>
+          <p id="calledCount" class="meta-value">0</p>
+        </div>
+        <div>
+          <p class="meta-label">Numbers Left</p>
+          <p id="remainingCount" class="meta-value">90</p>
+        </div>
+      </div>
+
+      <div>
+        <h3>Called History</h3>
+        <p id="calledHistory" class="called-history">None yet</p>
+      </div>
+    </section>
+
+    <section class="panel board-panel">
+      <h2>1-90 Board</h2>
+      <div id="numberBoard" class="number-board"></div>
+    </section>
+
+    <section class="panel cards-panel">
+      <h2>Bingo Cards Generator (3 columns x 5 rows)</h2>
+
+      <div class="generator-controls">
+        <label for="cardSeed">Game seed</label>
+        <input id="cardSeed" type="text" placeholder="Enter seed before game" maxlength="64">
+
+        <label for="cardCount">Cards</label>
+        <input id="cardCount" type="number" min="1" max="300" value="12">
+
+        <label for="cardsPerPage">PDF cards per page</label>
+        <select id="cardsPerPage">
+          <option value="4" selected>4</option>
+          <option value="6">6</option>
+        </select>
+
+        <button id="generateCardsBtn" class="btn btn-secondary" type="button">Generate Cards</button>
+        <button id="exportPdfBtn" class="btn btn-primary" type="button">Export PDF</button>
+        <button id="generateExportBtn" class="btn btn-accent" type="button">Generate + Export</button>
+      </div>
+
+      <div class="claim-controls">
+        <h3>Claim Checker</h3>
+        <label for="validationSeed">Seed</label>
+        <input id="validationSeed" type="text" placeholder="Seed used for cards" maxlength="64">
+        <label for="validationCardNumber">Card number</label>
+        <input id="validationCardNumber" type="number" min="1" max="9999" value="1">
+        <label for="validationClaimType">Claim</label>
+        <select id="validationClaimType">
+          <option value="line" selected>Line</option>
+          <option value="bingo">Bingo</option>
+        </select>
+        <button id="validateClaimBtn" class="btn btn-primary" type="button">Validate Claim</button>
+      </div>
+
+      <p id="claimStatus" class="claim-status">No claim checked yet.</p>
+
+      <p id="cardsStatus" class="cards-status">No cards generated yet.</p>
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
